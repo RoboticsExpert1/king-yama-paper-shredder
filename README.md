@@ -1,4 +1,4 @@
-# King Yama Paper Shredder (two-stage, 3D printed, Arduino Uno, 28BYJ-48)
+# King Yama: a 3D-Printed Two-Stage Paper Shredder (28BYJ-48, Arduino Uno)
 
 [English](README.md) | [한국어](README.ko.md)
 
@@ -18,7 +18,7 @@ A desktop paper shredder with the face of King Yama, the judge of the underworld
 
 > **Audio and subtitles in 21 languages.** In the video settings, pick your language under Audio track, or turn on CC for subtitles: Korean, Dutch, German, Russian, Vietnamese, Bengali, Spanish, Arabic, English, Ukrainian, Italian, Indonesian, Japanese, Chinese (Traditional), Thai, Turkish, Portuguese, Polish, French, Filipino, Hindi.
 
-> **Video and written guide.** The video shows the parts, assembly, wiring and code. The same steps are written here: [Printed parts](#printed-parts) · [Purchased parts](#purchased-parts) · [Wiring](#wiring) · [Firmware](#firmware) · [Assembly](#assembly)
+> **Video and written guide.** The video shows how it was made, the assembly and how to use it. The assembly starts at **[11:16](https://youtu.be/iL96nLNvyPU?t=676)**. The rest is written here: [Printed parts](#printed-parts) · [Purchased parts](#purchased-parts) · [Wiring](#wiring) · [Firmware](#firmware) · [Assembly](#assembly)
 
 > ⚠️ **Keep fingers, hair and neckties away from the rollers and hooks.** Unplug the power before cleaning. If paper jams, do not force it: turn the crank backwards.
 
@@ -37,46 +37,56 @@ A desktop paper shredder with the face of King Yama, the judge of the underworld
 
 ![Cutaway view: two rollers tear the paper, the hooks below tear the pieces again](docs/cutaway.gif)
 
-1. **Stage 1.** Two rollers with seven toothed discs each turn towards each other and tear the sheet. Combs between the discs keep paper from wrapping around them.
-2. **Stage 2.** The pieces fall onto a shaft with 21 hooks. The hooks pass between two fixed combs and tear the pieces again.
-3. **Bin.** Everything drops into the bin in the belly.
-
-The motor drives the rollers through a 100:1 gear train. A lever on the left side swings the motor gear out of mesh, and then you can turn the crank by hand.
+- **Stage 1.** Two rollers with seven toothed discs each turn towards each other and tear the sheet. Combs between the discs keep paper from wrapping around them.
+- **Stage 2.** The pieces fall onto a shaft with 21 hooks. The hooks pass between two fixed combs and tear the pieces again. Everything then drops into the bin in the belly.
+- **Motor or hand.** The motor drives the rollers through a 100:1 gear train. Push the lever on the left side all the way over and the motor gear comes out of mesh. Then you can turn the crank by hand.
 
 ![The lever swings the motor gear in and out of mesh](docs/lever.gif)
 
 ## Printed parts
 
-All STL files are already in print orientation. `x7` or `x21` in a file name means print that many; print the rest once. Quantities and colours are in [English/BOM.md](English/BOM.md).
+Printed on a Bambu Lab P2S with PLA, 0.4 mm nozzle, 0.24 mm layers (0.2 mm for the six `Shaft` files): 12 plates, about 36 hours. The longest part is 197 mm and the tallest is 160 mm. The files in [3D Model/STL/](3D%20Model/STL) are already in their print orientation.
 
-I printed everything in PLA on a Bambu Lab P2S (0.4 mm nozzle): 12 plates, about 36 hours. The longest part is 197 mm and the tallest is 160 mm.
-
-| Parts | Layer | Walls | Infill |
-|---|---|---|---|
-| Shafts 01, 02, 12, 15, 17 | 0.2 mm | 3 | 15% |
-| Hook shaft 40 | 0.2 mm | 3 | **100%** |
-| Tear discs and sync gears 03 to 06 | 0.24 mm | 3 | 15% |
-| 30T gear 07 | 0.24 mm | 4 | 25% |
-| Pinions 13, 26, 45 | 0.24 mm | 4 | **100%** |
-| Hook discs 41, 56T gear 44 | 0.24 mm | 3 | **100%** |
-| Combs 10, 11, 42, 43 | 0.24 mm | 2 | 8% |
-| Frame 19, 20, 21, 23, 24, 25 | 0.24 mm | 2 | 10% |
-| Face and throat 29, 30, 32, 33, 47 to 57 | 0.24 mm | 2 | 4 to 6% |
-| Yoke 58 | 0.24 mm | 3 | 15% |
-| Everything else | 0.24 mm | 2 | 10% |
+| File | Qty | Colour | Walls | Infill |
+|---|---|---|---|---|
+| `01_Shaft_Front.stl`, `02_Shaft_Rear.stl`, `12_Shaft_I3.stl`, `15_Shaft_I2.stl`, `17_Shaft_I1.stl` | 1 each | black | 3 | 15 % |
+| `40_Shaft_Hook_infill100.stl` | 1 | black | 3 | **100 %** |
+| `03_Tear_Disc_Front_x7.stl` | 7 | red | 3 | 15 % |
+| `04_Tear_Disc_Rear_x7.stl` | 7 | white | 3 | 15 % |
+| `05_Sync_Gear_Front.stl`, `06_Sync_Gear_Rear.stl` | 1 each | black | 3 | 15 % |
+| `07_Gear30.stl` | 1 | white | 4 | 25 % |
+| `13_Pinion12_infill100.stl` | 1 | white | 4 | **100 %** |
+| `26_Motor_Pinion_infill100.stl`, `45_Pinion14_infill100.stl` | 1 each | red | 4 | **100 %** |
+| `41_Hook_Disc_x21_infill100.stl` | 21 | red | 3 | **100 %** |
+| `44_Gear56_infill100.stl` | 1 | pink | 3 | **100 %** |
+| `10_Comb_Front.stl`, `11_Comb_Rear.stl`, `42_Stator_Front.stl`, `43_Stator_Rear.stl` | 1 each | baby blue | 2 | 8 % |
+| `19_Wall_L.stl`, `20_Wall_R.stl` | 1 each | baby blue | 2 | 10 % |
+| `21_Base.stl`, `24_Back_Plate.stl` | 1 each | white | 2 | 10 % |
+| `23_Belly_Bin.stl` | 1 | pink | 2 | 10 % |
+| `25_Front_Grille.stl` | 1 | black | 2 | 10 % |
+| `58_Yama_Yoke.stl` | 1 | baby blue | 3 | 15 % |
+| `29_Throat.stl`, `30_Jaw.stl`, `32_Yama_Head.stl` | 1 each | red | 2 | 4 to 6 % |
+| `33_Mustache.stl`, `47_Beard.stl`, `51_Brow_L.stl`, `52_Brow_R.stl`, `53_Crown.stl`, `56_Crown_Board.stl` | 1 each | black | 2 | 4 to 6 % |
+| `48_Tusk_L.stl`, `50_Teeth_Upper.stl`, `54_Crown_Plate.stl`, `55_Tusk_R.stl`, `57_Bead_Curtain.stl` | 1 each | white | 2 | 4 to 6 % |
+| `49_Tongue.stl` | 1 | pink | 2 | 4 to 6 % |
+| `08_Clamp_Front.stl`, `09_Head_Cam_Clamp.stl`, `46_Clamp_Hook.stl` | 1 each | black | 2 | 10 % |
+| `14_Gear48.stl`, `18_Gear60_18.stl`, `28_Mode_Lever.stl` | 1 each | red | 2 | 10 % |
+| `16_Gear54_18.stl` | 1 | white | 2 | 10 % |
+| `27_Motor_Swing_Plate.stl`, `39_Crank.stl` | 1 each | pink | 2 | 10 % |
+| `38_Eye_Clamp.stl` | 1 | baby blue | 2 | 10 % |
 
 - **Supports:** automatic, but switch them **off** for the walls (19, 20), the throat (29) and the bin (23).
-- Use the Arachne wall generator for the throat (29) and the bin (23).
-- Print the shafts, discs and gears first. You can test stage 1 with the crank before you print the face.
-- Bolts go straight into 3.65 mm holes in the plastic. Stop as soon as the head touches, or the thread strips.
+- **Wall generator:** use Arachne for the throat (29) and the bin (23).
+- **Print the shafts, discs and gears first.** You can test stage 1 with the crank before you print the face.
+- **Bolts go straight into 3.65 mm holes in the plastic.** Stop as soon as the head touches, or the thread strips.
 
 ## Purchased parts
 
 | Item | Qty |
 |---|---|
-| M4x10 bolt (head up to 6.5 mm) | 56 |
-| M4x12 bolt | 10 |
-| M4x6 bolt | 7 |
+| M4 x 10 bolt (head up to 6.5 mm) | 56 |
+| M4 x 12 bolt | 10 |
+| M4 x 6 bolt | 7 |
 | 688 bearing (8 x 16 x 5 mm) | 13 |
 | 28BYJ-48 stepper motor (5 V) + ULN2003 driver | 1 |
 | HC-SR04 ultrasonic sensor | 1 |
@@ -86,23 +96,27 @@ I printed everything in PLA on a Bambu Lab P2S (0.4 mm nozzle): 12 plates, about
 
 If you only want the hand crank, you can leave out the electronics.
 
+Where each one goes is in [English/BOM.md](English/BOM.md).
+
 ## Wiring
 
 ![Wiring order: sensor, Uno, driver, motor, power](docs/wiring.gif)
 
 | Connection | Pins |
 |---|---|
-| HC-SR04 | TRIG to D6, ECHO to D7, VCC to 5V, GND to GND |
-| ULN2003 | IN1 to IN4 to D8 to D11 |
-| Motor | plug into the ULN2003 board |
-| Motor power | separate 5 V supply (1 A or more) to the ULN2003, not from the Uno |
-| Ground | connect the GND of the supply and the GND of the Uno |
+| HC-SR04 → Uno | TRIG → D6, ECHO → D7, VCC → 5V, GND → GND |
+| ULN2003 → Uno | IN1 → D8, IN2 → D9, IN3 → D10, IN4 → D11 |
+| Motor (28BYJ-48) | plugs into the ULN2003 board |
+| Motor power | separate 5 V supply (1 A or more) → ULN2003 |
+| Ground | GND of the supply → GND of the Uno |
 
 The Uno and the driver sit on a breadboard outside the body. The motor cable leaves through the lower hole in the left wall, the sensor cable behind the head.
 
+⚠️ Do not power the motor from the Uno 5V pin. Use the separate 5 V supply.
+
 ## Firmware
 
-Open [English/firmware/PaperYama/PaperYama.ino](English/firmware/PaperYama/PaperYama.ino) in the Arduino IDE, choose Arduino Uno and upload. No libraries are needed.
+Open [English/firmware/PaperYama/PaperYama.ino](English/firmware/PaperYama/PaperYama.ino) in Arduino IDE 2, choose **Arduino Uno** and upload. No extra library is needed.
 
 ![Palm control: hand in front of the eyes, hand back, hand away](docs/palm_control.gif)
 
@@ -113,49 +127,14 @@ Open [English/firmware/PaperYama/PaperYama.ino](English/firmware/PaperYama/Paper
 | Taken away (beyond 30 cm) | turns back slowly for 30 seconds, then stops |
 | Not there | motor off |
 
-The values you may want to change are at the top of the sketch. If forward and backward are swapped, set `REVERSE` to `true`. If the motor only buzzes, raise `STEP_US`. The Serial Monitor (115200) shows the state, distance and speed.
+- The values you may want to change are at the top of the sketch.
+- `REVERSE`: set it to `true` if forward and backward are swapped.
+- `STEP_US`: raise it if the motor only buzzes.
+- Serial, 115200 baud: shows the state, distance and speed.
 
 ## Assembly
 
-![Assembly order](docs/assembly.gif)
-
-Front means the side with the face. Left and right are as you look at the face: motor on the left, crank on the right. Numbers are the first two digits of the file names. Use M4x10 unless another length is given.
-
-**Shafts**
-
-1. Front roller: slide seven discs (03), the sync gear (05) and the clamp ring (08) onto shaft 01. Each disc fits only when its pin meets the hole in the next one. Fix the ring with M4x6.
-2. Rear roller: 30T gear (07) first, then seven discs (04), the sync gear (06) and the cam ring (09) onto shaft 02. M4x6.
-3. Push the pinion (13) onto shaft 12.
-4. Slide 21 hooks (41) and the clamp ring (46) onto shaft 40. The hook stack should measure about 117.6 mm. M4x6.
-
-**Body**
-
-5. Press six bearings into the inside of each wall (19, 20) and one into the outside of the right wall.
-6. Lay the left wall flat. Mesh the two rollers in your hands and set them in together. **The one notched tooth of gear 05 must sit between the two notched teeth of gear 06.**
-
-   ![Match the notched teeth of the two sync gears](docs/sync_gears.gif)
-
-7. Put in shaft 12 **first**, then push the rear comb (11) and the front comb (10) up from below. In any other order they do not fit.
-8. Add the hook shaft, the fixed combs (43 rear, 42 front) and shafts 15 and 17.
-9. Stand up the back plate (24), front grille (25) and throat (29). Lower the right wall on top and fix it with 14 bolts. Stand the body up and fix the left wall with 14 more.
-
-**Face**
-
-10. Jaw (30): tongue (49) from below with 2 bolts, tusks (48, 55) with 1 each, beard (47) with 2 **M4x12**. Push the jaw straight onto the front of the throat and fix it from below with 2 bolts.
-11. Head (32): plug the sensor into the eyes from behind and close it with the eye clamp (38), 2 bolts.
-12. Upper teeth (50) with the mustache (33) over them: 2 **M4x12** from inside the head.
-13. Crown plate (54) onto the crown (53), 1 bolt. Crown onto the head, 2 bolts. Eyebrows (51, 52), 1 bolt each.
-14. Bead curtain (57) onto the crown board (56), 2 **M4x12**. Board onto the crown from inside the head, 2 **M4x12**. You need a driver at least 150 mm long here.
-15. Yoke (58) under the head, 4 bolts. Set the head on the body and fix it through each wall with 1 **M4x12**.
-
-**Base and gears**
-
-16. Base (21) between the walls, 4 bolts.
-17. Left side: gears 14, 16 and 18 in this order, 1 bolt each. Fix the motor to its plate (27) with 2 **M4x6**, push on the motor pinion (26), then mount the plate and the lever (28) with 1 bolt each.
-18. Right side: push the 56T gear (44) all the way onto the square end of the hook shaft and tighten the two **M4x6** set screws in turn. Pinion 45 and the crank (39), 1 bolt each.
-19. Slide in the bin (23).
-
-To use the crank, push the lever all the way over so the motor gear comes out of mesh.
+The video shows the assembly step by step: **[11:16 Assembly](https://youtu.be/iL96nLNvyPU?t=676)**
 
 ## Limits
 
@@ -166,8 +145,10 @@ To use the crank, push the lever all the way over so the motor gear comes out of
 
 ## License
 
-[LSC Personal Use License v1.1](LICENSE.en.md) (Korean original: [LICENSE](LICENSE)). Free for personal, non-commercial use. Company or institutional use, redistribution, and publishing content made with these files need prior written permission (section 3-1).
+[LSC Personal Use License v1.2](LICENSE.en.md) (Korean original: [LICENSE](LICENSE)). Free for personal, non-commercial use. You may freely publish videos, photos and posts of what you built if you link to the original YouTube video or channel and, if you changed anything, say what differs from the original (section 3-1). Commercial use, company or institutional use, and redistributing the files need prior written permission.
+
+Contact: Lsc_robots@naver.com
 
 ## Author
 
-LEE SUCHEOL (이수철) · YouTube [@robotics_expert](https://www.youtube.com/@robotics_expert) · GitHub [RoboticsExpert1](https://github.com/RoboticsExpert1)
+LEE SUCHEOL (이수철) · YouTube [Roboticist Lee Sucheol (@robotics_expert)](https://www.youtube.com/@robotics_expert) · GitHub [RoboticsExpert1](https://github.com/RoboticsExpert1)

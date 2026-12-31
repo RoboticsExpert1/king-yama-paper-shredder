@@ -6,9 +6,9 @@
 
 | Item | Qty | Where it goes |
 |---|---|---|
-| M4x10 bolt (head up to 6.5 mm) | 56 | everywhere not listed below |
-| M4x12 bolt | 10 | 2 each: beard (47), upper teeth + mustache (50, 33), crown board (56), bead curtain (57), head to walls (58) |
-| M4x6 bolt | 7 | clamp rings 08, 09, 46 (1 each), motor (2), set screws of the 56T gear 44 (2) |
+| M4 x 10 bolt (head up to 6.5 mm) | 56 | everywhere not listed below |
+| M4 x 12 bolt | 10 | 2 each: beard (47), upper teeth + mustache (50, 33), crown board (56), bead curtain (57), head to walls (58) |
+| M4 x 6 bolt | 7 | clamp rings 08, 09, 46 (1 each), motor (2), set screws of the 56T gear 44 (2) |
 | 688 bearing (8 x 16 x 5 mm) | 13 | left wall 6, right wall 6 inside + 1 outside |
 | 28BYJ-48 stepper motor (5 V) + ULN2003 driver | 1 | |
 | HC-SR04 ultrasonic sensor | 1 | the eyes |
